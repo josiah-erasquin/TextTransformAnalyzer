@@ -5,6 +5,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { CaseConversionButtons } from "@/components/case-conversion-buttons";
 import { SpecialCharRemoval } from "@/components/special-char-removal";
+import { UrlUntangler } from "@/components/url-untangler";
 import { WordFrequencyList } from "@/components/word-frequency-list";
 import { WordCloud } from "@/components/word-cloud";
 import { NgramTabs } from "@/components/ngram-tabs";
@@ -171,6 +172,8 @@ export default function Home() {
                 </div>
               </CardContent>
             </Card>
+
+            <UrlUntangler />
           </div>
 
           <div className="lg:col-span-7 space-y-6">

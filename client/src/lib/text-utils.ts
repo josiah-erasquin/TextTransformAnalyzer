@@ -165,3 +165,58 @@ export function analyzeText(text: string) {
     stats,
   };
 }
+
+const DOMAIN_EXTENSIONS = [
+  'com', 'net', 'org', 'io', 'co', 'dev', 'app', 'ai', 'me', 'info',
+  'biz', 'edu', 'gov', 'mil', 'int', 'xyz', 'online', 'site', 'tech',
+  'store', 'shop', 'blog', 'cloud', 'tv', 'fm', 'am', 'gg', 'uk', 'de',
+  'fr', 'es', 'it', 'nl', 'be', 'ch', 'at', 'au', 'ca', 'us', 'in',
+  'jp', 'cn', 'kr', 'br', 'mx', 'ru', 'pl', 'se', 'no', 'fi', 'dk',
+  'ie', 'nz', 'sg', 'hk', 'tw', 'ph', 'th', 'id', 'my', 'vn', 'za',
+  'ng', 'ke', 'eg', 'ae', 'sa', 'il', 'tr', 'ua', 'cz', 'hu', 'ro',
+  'bg', 'gr', 'pt', 'ar', 'cl', 'co', 'pe', 've', 'cr', 'pa', 'do',
+  'tt', 'jm', 'ky', 'vg', 'vi', 'pr', 'gu', 'as', 'mp', 'ws', 'nu',
+  'tk', 'to', 'fm', 'cc', 'tv', 'la', 'sc', 'mu', 'mg', 'mw', 'mz'
+];
+
+export function untangleUrl(url: string): string {
+  if (!url.trim()) return "";
+  
+  let cleaned = url
+    .replace(/^https?:\/\//gi, '')
+    .replace(/^www\./gi, '');
+  
+  cleaned = cleaned.replace(/[\/\?\#\&\=\:\@\%\+]/g, ' ');
+  
+  const extensionPattern = new RegExp(
+    `\\.(${DOMAIN_EXTENSIONS.join('|')})(?:\\s|$|\\.|\\/)`,
+    'gi'
+  );
+  cleaned = cleaned.replace(extensionPattern, ' ');
+  
+  cleaned = cleaned.replace(/\.[a-z]{2,6}(?:\s|$)/gi, ' ');
+  
+  cleaned = cleaned
+    .replace(/[_\-\.]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  
+  const words = cleaned.split(' ').filter(word => {
+    if (word.length < 2) return false;
+    if (/^\d+$/.test(word)) return false;
+    return true;
+  });
+  
+  return words.join(' ');
+}
+
+export function untangleUrls(input: string): string {
+  const lines = input.split('\n');
+  const results = lines.map(line => {
+    const trimmed = line.trim();
+    if (!trimmed) return '';
+    return untangleUrl(trimmed);
+  });
+  
+  return results.filter(r => r).join('\n');
+}
