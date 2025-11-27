@@ -7,6 +7,7 @@ import { CaseConversionButtons } from "@/components/case-conversion-buttons";
 import { SpecialCharRemoval } from "@/components/special-char-removal";
 import { UrlUntangler } from "@/components/url-untangler";
 import { WordFrequencyList } from "@/components/word-frequency-list";
+import { WordFrequencyExport } from "@/components/word-frequency-export";
 import { WordCloud } from "@/components/word-cloud";
 import { NgramTabs } from "@/components/ngram-tabs";
 import { TextStats } from "@/components/text-stats";
@@ -183,21 +184,10 @@ export default function Home() {
                   <BarChart3 className="h-5 w-5 text-muted-foreground" />
                   Word Frequency
                 </CardTitle>
-                {analysis && analysis.wordFrequencies.length > 0 && (
-                  <Button
-                    size="icon"
-                    variant="ghost"
-                    onClick={() => handleCopySection("Word frequencies", wordFrequencyCSV)}
-                    data-testid="button-copy-frequencies"
-                    aria-label="Copy word frequencies to clipboard"
-                  >
-                    {copiedSection === "Word frequencies" ? (
-                      <Check className="h-4 w-4 text-green-500" />
-                    ) : (
-                      <Copy className="h-4 w-4" />
-                    )}
-                  </Button>
-                )}
+                <WordFrequencyExport 
+                  frequencies={analysis?.wordFrequencies || []}
+                  disabled={!analysis || analysis.wordFrequencies.length === 0}
+                />
               </CardHeader>
               <CardContent>
                 <WordFrequencyList frequencies={analysis?.wordFrequencies || []} />
