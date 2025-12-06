@@ -186,6 +186,7 @@ export default function Home() {
                 </CardTitle>
                 <WordFrequencyExport 
                   frequencies={analysis?.wordFrequencies || []}
+                  ngrams={analysis?.ngrams}
                   disabled={!analysis || analysis.wordFrequencies.length === 0}
                 />
               </CardHeader>
