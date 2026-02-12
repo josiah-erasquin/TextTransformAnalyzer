@@ -1,4 +1,5 @@
 import type { CaseConversionResult, WordFrequency, WordCloudItem, NgramPhrase } from "@shared/schema";
+import { segmentWords } from "./word-segmenter";
 
 export function toSentenceCase(text: string): string {
   if (!text) return "";
@@ -201,13 +202,15 @@ export function untangleUrl(url: string): string {
     .replace(/\s+/g, ' ')
     .trim();
   
-  const words = cleaned.split(' ').filter(word => {
+  const tokens = cleaned.split(' ').filter(word => {
     if (word.length < 2) return false;
     if (/^\d+$/.test(word)) return false;
     return true;
   });
   
-  return words.join(' ');
+  const segmented = tokens.map(token => segmentWords(token));
+  
+  return segmented.join(' ');
 }
 
 export function untangleUrls(input: string): string {
